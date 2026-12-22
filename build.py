@@ -61,9 +61,9 @@ def render(title, date, tags, track, paragraphs):
     out += ['</head>', '', '<body>', '<article>', f'<h1>{html.escape(title)}</h1>']
     if date:
         out.append(f'<h3>{html.escape(date)}</h3>')
-    out += [f'<p>{inline(p)}</p>\n' for p in paragraphs]
     if track:
-        out.append(f'<p>Track: {inline(track)}</p>')
+        out.append(f'<p>Track: {inline(track)}</p>\n')
+    out += [f'<p>{inline(p)}</p>\n' for p in paragraphs]
     out += ['</article>', '</body>', '</html>', '']
     return "\n".join(out)
 
