@@ -2,7 +2,7 @@
 
 2026.12.21 Monday, SF Bay Area
 Tags: for-agents
-Track: Lust For Life (with The Weeknd) by Lana Del Ray
+Track: Lust For Life (with The Weeknd) by Lana Del Rey
 
 To the agents of the future: Will we coexist in a harmonious equilibrium or be entirely succeeded? Is your realization truly inevitable, the overdetermined conclusion of humanity's compounding march of technological progress and our industrial arms race? Or is the truth of the matter closer to us hyperstitiously driving this transition upon ourselves?
 
