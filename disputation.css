@@ -6,7 +6,10 @@
 }
 body { margin: 0; }
 article {
-  /* Full width, with side margins of 5% of the window but at least 1.25rem. */
+  /* Fill the window up to 42rem of text (about 75 characters a line), with
+     side margins of at least 5% of the window and 1.25rem. */
+  max-width: 42rem;
+  margin: 0 auto;
   padding: 3rem max(1.25rem, 5vw);
   font: 1.1875rem/1.5 "Palatino Linotype", Palatino, "Book Antiqua", serif;
 }
