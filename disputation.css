@@ -4,16 +4,16 @@
   background: light-dark(#fff, #171717);
   color: light-dark(#1a1a1a, #e6e6e6);
 }
+body { margin: 0; }
 article {
-  max-width: clamp(34rem, 55vw, 48rem); /* wider on laptop-sized windows */
-  margin: 0 auto;
-  padding: 3rem 1.25rem;
+  /* Full width, with side margins of 5% of the window but at least 1.25rem. */
+  padding: 3rem max(1.25rem, 5vw);
   font: 1.1875rem/1.5 "Palatino Linotype", Palatino, "Book Antiqua", serif;
 }
 h1, h3, p:first-of-type { text-align: center; text-wrap: balance; }
 h1 { font-size: 2.125rem; font-weight: normal; line-height: 1.15; margin: 0 0 .75rem; }
 h3 { font-size: 1rem; font-weight: normal; font-style: italic; margin: 0 0 2rem; }
-p { margin: 0; text-align: justify; hyphens: auto; }
+p { margin: 0 0 1em; text-align: justify; hyphens: auto; }
 p + p { text-indent: 1.5em; }
 p:first-of-type { margin-bottom: 1.5rem; }
 /* Bold text becomes red small caps, like the rubrics in a manuscript. */
