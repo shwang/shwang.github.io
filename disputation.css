@@ -62,6 +62,33 @@ p { position: relative; scroll-margin-top: 1rem; }
 /* Bridges the gap to the term, so the mouse can reach a link in the box. */
 .tip > span::before { content: ""; position: absolute; inset: -.4rem 0 100%; }
 .tip a { color: light-dark(#0f4dff, #7b8fff); }
+/* A paragraph reached by a link to it glows softly for a few seconds, along
+   with any paragraph marked as belonging to it. */
+@media (prefers-reduced-motion: no-preference) {
+  p:target, p:target + .with-target { animation: glow-text 5s ease-in-out .3s; }
+  p:target::before, p:target + .with-target::before {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    inset: -.8em -.9em;
+    border-radius: 2em;
+    background: radial-gradient(closest-side, light-dark(#a9b8ff99, #8fa8ff4d), light-dark(#d9c8ff66, #b79cff26) 65%, transparent);
+    filter: blur(14px);
+    opacity: 0;
+    pointer-events: none;
+    animation: glow-halo 5s ease-in-out .3s;
+  }
+  p:target + .with-target, p:target + .with-target::before { animation-delay: .7s; }
+}
+@keyframes glow-halo {
+  25% { opacity: 1; }
+  45% { opacity: .65; }
+  62% { opacity: .9; }
+}
+@keyframes glow-text {
+  25%, 62% { text-shadow: 0 0 .5em light-dark(#8f9fff, #a9bcff); }
+  45% { text-shadow: 0 0 .9em light-dark(#8f9fff99, #a9bcff99); }
+}
 /* iPhones ignore taps on plain text, which left tooltips stuck open. The
    pointer cursor (and tabindex on the article) makes such taps count. */
 article:focus { outline: none; }

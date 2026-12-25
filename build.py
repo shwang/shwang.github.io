@@ -20,7 +20,9 @@ Posts tagged "disputation" are styled with disputation.css; others stay plain.
 In a disputation, a paragraph can open with a [[Paragraph header.]],
 [term]{explanation} gives the term a tooltip,
 and {{(a reply that dismisses a claim)}} is set in gray.
-A paragraph that starts with {#name} can be linked to as page.html#name.
+A paragraph that starts with {#name} can be linked to as page.html#name, and
+glows when someone follows the link. Repeat {#name} on the next paragraph to
+make it glow too.
 """
 import html
 import re
@@ -84,6 +86,7 @@ def render(title, meta, paragraphs):
         out.append(f'<div class="note">{inline(meta["note"])}</div>')
     if track:
         out.append(f'<p>Track: {inline(track)}</p>\n')
+    anchors = set()
     for p in paragraphs:
         lines = p.strip().split("\n")
         if all(line.startswith("- ") for line in lines):
@@ -92,8 +95,12 @@ def render(title, meta, paragraphs):
             continue
         p = " ".join(p.split("\n"))
         anchor = re.match(r"\{#([\w-]+)\}\s*", p)
-        id_ = f' id="{anchor[1]}"' if anchor else ""
-        p = p[anchor.end():] if anchor else p
+        id_ = ""
+        if anchor:
+            repeated = anchor[1] in anchors
+            id_ = ' class="with-target"' if repeated else f' id="{anchor[1]}"'
+            anchors.add(anchor[1])
+            p = p[anchor.end():]
         # The question that opens a disputation is centered by disputation.css.
         cls = ' class="question"' if p.startswith("[[Disputation:]]") else ""
         out.append(f'<p{id_}{cls}>{inline(p)}</p>\n')
