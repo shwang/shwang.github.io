@@ -2,7 +2,7 @@
 
 2026.12.24 Thursday, SF Bay Area
 Tags: disputation, consciousness
-Note: This is Steven's original version of the disputation. For a polished version that's easier to read, see the [Thomas Aquinas Version](2026-12-25-disputation-on-consciousness-of-an-ordinary-rock-aquinas.html) or the [ADHD TL;DR](2026-12-25-is-an-ordinary-rock-conscious-tldr.html).
+Note: This is Steven's original version of the disputation. For a polished version that's easier to read, see the [Thomas Aquinas Version](2026-12-25-disputation-on-consciousness-of-an-ordinary-rock-aquinas.html).
 
 **Disputation:** Is a rock conscious? From my [computational functionalist]{I currently believe consciousness arises from 'computations' of 'experiences,' on any physical material or substrate.} perspective.
 
