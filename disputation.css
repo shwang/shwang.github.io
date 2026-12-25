@@ -26,6 +26,8 @@ strong {
   letter-spacing: .03em;
   color: light-dark(#b3131b, #ff8a80);
 }
+/* Replies that dismiss a claim. */
+.reply { color: light-dark(#7d1218, #d9837a); }
 /* Tooltips: shown on hover, tap or keyboard focus, just below the term's line. */
 p { position: relative; }
 .tip { text-decoration: underline dotted; text-underline-offset: .2em; cursor: help; }
