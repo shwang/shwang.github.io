@@ -10,6 +10,8 @@ Source format:
     Track: Song by Artist
 
     Paragraphs separated by blank lines.
+
+Posts tagged "disputation" are styled with disputation.css; others stay plain.
 """
 import html
 import re
@@ -58,6 +60,9 @@ def render(title, date, tags, track, paragraphs):
            f'\t<title>{html.escape(title)}</title>']
     if tags:
         out.append(f'\t<meta name="keywords" content="{html.escape(tags)}">')
+    if "disputation" in [t.strip() for t in tags.split(",")]:
+        out += ['\t<meta name="viewport" content="width=device-width, initial-scale=1">',
+                '\t<link rel="stylesheet" href="disputation.css">']
     out += ['</head>', '', '<body>', '<article>', f'<h1>{html.escape(title)}</h1>']
     if date:
         out.append(f'<h3>{html.escape(date)}</h3>')

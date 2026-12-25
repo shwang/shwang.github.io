@@ -1,0 +1,25 @@
+/* Manuscript style, used by posts tagged "disputation" (see build.py). */
+:root {
+  color-scheme: light dark;
+  background: light-dark(#fff, #171717);
+  color: light-dark(#1a1a1a, #e6e6e6);
+}
+article {
+  max-width: 34rem;
+  margin: 0 auto;
+  padding: 3rem 1.25rem;
+  font: 1.1875rem/1.5 "Palatino Linotype", Palatino, "Book Antiqua", serif;
+}
+h1, h3, p:first-of-type { text-align: center; text-wrap: balance; }
+h1 { font-size: 2.125rem; font-weight: normal; line-height: 1.15; margin: 0 0 .75rem; }
+h3 { font-size: 1rem; font-weight: normal; font-style: italic; margin: 0 0 2rem; }
+p { margin: 0; text-align: justify; hyphens: auto; }
+p + p { text-indent: 1.5em; }
+p:first-of-type { margin-bottom: 1.5rem; }
+/* Bold text becomes red small caps, like the rubrics in a manuscript. */
+strong {
+  font-weight: normal;
+  font-variant: small-caps;
+  letter-spacing: .03em;
+  color: light-dark(#b3131b, #ff8a80);
+}
