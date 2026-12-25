@@ -17,6 +17,8 @@ h1, h3, .note, .question { text-align: center; text-wrap: balance; }
 h1 { font-size: 2.375rem; font-weight: normal; line-height: 1.15; margin: 0 0 .75rem; }
 h3 { font-size: 1.125rem; font-weight: normal; font-style: italic; margin: 0 0 2rem; }
 p { margin: 0 0 1em; text-align: justify; text-indent: 1.5em; hyphens: auto; }
+ul { margin: 0 0 1em; padding-left: 3em; }
+li { margin-bottom: .5em; text-align: justify; hyphens: auto; }
 .question { margin-bottom: 1.5rem; text-indent: 0; }
 /* Note under the date, such as a link to another version. */
 .note {

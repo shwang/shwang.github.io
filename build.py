@@ -13,6 +13,9 @@ Source format:
 
     Paragraphs separated by blank lines.
 
+    - A paragraph whose lines all start with "- "
+    - becomes a bulleted list.
+
 Posts tagged "disputation" are styled with disputation.css; others stay plain.
 In a disputation, [term]{explanation} gives the term a tooltip,
 and {{(a reply that dismisses a claim)}} is set in gray.
@@ -56,7 +59,7 @@ def parse(path):
     if not meta["date"] and rest:
         block, _, rest = rest.partition("\n\n")
         meta = read_meta(block.splitlines())
-    paragraphs = [" ".join(p.split("\n")) for p in rest.strip().split("\n\n") if p.strip()]
+    paragraphs = [p for p in rest.strip().split("\n\n") if p.strip()]
     return title, meta, paragraphs
 
 
@@ -77,6 +80,12 @@ def render(title, meta, paragraphs):
     if track:
         out.append(f'<p>Track: {inline(track)}</p>\n')
     for p in paragraphs:
+        lines = p.strip().split("\n")
+        if all(line.startswith("- ") for line in lines):
+            items = "\n".join(f'\t<li>{inline(line[2:])}</li>' for line in lines)
+            out.append(f'<ul>\n{items}\n</ul>\n')
+            continue
+        p = " ".join(p.split("\n"))
         # The question that opens a disputation is centered by disputation.css.
         cls = ' class="question"' if p.startswith("**Disputation:**") else ""
         out.append(f'<p{cls}>{inline(p)}</p>\n')
