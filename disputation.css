@@ -59,3 +59,15 @@ p { position: relative; }
   hyphens: manual;
   text-wrap: wrap; /* fill each line, unlike the balanced opening line */
 }
+/* iPhones ignore taps on plain text, which left tooltips stuck open. The
+   pointer cursor (and tabindex on the article) makes such taps count. */
+article:focus { outline: none; }
+@media (hover: none) {
+  article {
+    box-sizing: border-box;
+    min-height: 100vh;
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+  }
+  a { -webkit-tap-highlight-color: light-dark(#0003, #fff3); }
+}

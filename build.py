@@ -72,7 +72,9 @@ def render(title, meta, paragraphs):
     if "disputation" in [t.strip() for t in tags.split(",")]:
         out += ['\t<meta name="viewport" content="width=device-width, initial-scale=1">',
                 '\t<link rel="stylesheet" href="disputation.css">']
-    out += ['</head>', '', '<body>', '<article>', f'<h1>{html.escape(title)}</h1>']
+    # tabindex lets a tap on the page take focus away from an open tooltip.
+    article = '<article tabindex="-1">' if "disputation.css" in out[-1] else '<article>'
+    out += ['</head>', '', '<body>', article, f'<h1>{html.escape(title)}</h1>']
     if date:
         out.append(f'<h3>{html.escape(date)}</h3>')
     if meta["note"]:
