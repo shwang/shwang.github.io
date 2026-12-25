@@ -7,7 +7,7 @@ Note: This is Gemini's polished version of Steven's disputation for ease of his 
 
 **Article 1.** Whether an ordinary rock is conscious, supposing computational functionalism?
 
-**Objection 1.** It would seem that an ordinary rock can be conscious. For, as is illustrated in *XKCD Rocks*, a sufficiently large number of rocks may be laid in sequential rows so as to represent a Turing-complete cellular automaton. Now, by means of such an automaton, one may compute a simulation of an entire universe, wherein conscious beings exist whose inputs and outputs are realized step-by-step through the advancing rows of rocks. Therefore, a rock can be conscious.
+**Objection 1.** It would seem that an ordinary rock can be conscious. For, as is illustrated in [*XKCD Rocks*](https://xkcd.com/505/), a sufficiently large number of rocks may be laid in sequential rows so as to represent a Turing-complete cellular automaton. Now, by means of such an automaton, one may compute a simulation of an entire universe, wherein conscious beings exist whose inputs and outputs are realized step-by-step through the advancing rows of rocks. Therefore, a rock can be conscious.
 
 **Objection 2.** Further, it is not even necessary that there be many rocks, for a single rock suffices. As Hilary Putnam has argued, an otherwise unremarkable rock may be paired with a mathematical function that maps the physical state of the rock at every instant in time to the states of a simulated conscious being, or indeed of a whole universe. In this manner, Putnam’s Rock computes and simulates a universe of conscious beings. Therefore, an ordinary single rock is conscious.
 
