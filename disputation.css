@@ -28,7 +28,6 @@ li { margin-bottom: .5em; text-align: justify; hyphens: auto; }
   color: light-dark(#5a5a5a, #a0a0a0);
 }
 .note a { color: light-dark(#4c6fb5, #8ba3d4); }
-.note a:visited { color: light-dark(#8560a8, #b59bd0); }
 /* Bold text becomes red small caps, like the rubrics in a manuscript. */
 strong {
   font-weight: normal;
