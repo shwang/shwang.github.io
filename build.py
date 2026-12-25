@@ -12,8 +12,7 @@ Source format:
     Paragraphs separated by blank lines.
 
 Posts tagged "disputation" are styled with disputation.css; others stay plain.
-In a disputation, [term]{explanation} gives the term a tooltip,
-and {{(a reply that dismisses a claim)}} is set in dark red.
+In a disputation, [term]{explanation} gives the term a tooltip.
 """
 import html
 import re
@@ -28,7 +27,6 @@ def inline(text):
     text = re.sub(r"\[([^\]]+)\]\(([^)\s]+)\)", r'<a href="\2">\1</a>', text)
     text = re.sub(r"\[([^\]]+)\]\{([^}]+)\}",
                   r'<span class="tip" tabindex="0">\1<span>\2</span></span>', text)
-    text = re.sub(r"\{\{(.+?)\}\}", r'<span class="reply">\1</span>', text)
     text = re.sub(r"\*\*(.+?)\*\*", r"<strong>\1</strong>", text)
     text = re.sub(r"\*(.+?)\*", r"<em>\1</em>", text)
     return text
