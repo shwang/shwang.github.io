@@ -38,6 +38,7 @@ p { position: relative; }
   padding: .75rem 1rem;
   border: 1px solid light-dark(#b3131b, #ff8a80);
   background: light-dark(#fff, #262626);
+  color: light-dark(#1f3a93, #a9c1ff);
   font-size: 1rem;
   text-align: left;
   text-indent: 0;
