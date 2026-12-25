@@ -6,16 +6,16 @@
 }
 body { margin: 0; }
 article {
-  /* Fill the window up to 42rem of text (about 75 characters a line), with
+  /* Fill the window up to 35.4em of text (about 75 characters a line), with
      side margins of at least 5% of the window and 1.25rem. */
-  max-width: 42rem;
+  max-width: 35.4em;
   margin: 0 auto;
   padding: 3rem max(1.25rem, 5vw);
-  font: 1.1875rem/1.5 "Palatino Linotype", Palatino, "Book Antiqua", serif;
+  font: 1.3125rem/1.5 "Palatino Linotype", Palatino, "Book Antiqua", serif;
 }
 h1, h3, p:first-of-type { text-align: center; text-wrap: balance; }
-h1 { font-size: 2.125rem; font-weight: normal; line-height: 1.15; margin: 0 0 .75rem; }
-h3 { font-size: 1rem; font-weight: normal; font-style: italic; margin: 0 0 2rem; }
+h1 { font-size: 2.375rem; font-weight: normal; line-height: 1.15; margin: 0 0 .75rem; }
+h3 { font-size: 1.125rem; font-weight: normal; font-style: italic; margin: 0 0 2rem; }
 p { margin: 0 0 1em; text-align: justify; hyphens: auto; }
 p + p { text-indent: 1.5em; }
 p:first-of-type { margin-bottom: 1.5rem; }
@@ -36,13 +36,13 @@ p { position: relative; }
   z-index: 1;
   left: 0;
   right: 0;
-  max-width: 32rem;
+  max-width: 36rem;
   margin: 0 auto;
   padding: .75rem 1rem;
   border: 1px solid light-dark(#b3131b, #ff8a80);
   background: light-dark(#fff, #262626);
   color: light-dark(#1f3a93, #a9c1ff);
-  font-size: 1rem;
+  font-size: 1.125rem;
   text-align: left;
   text-indent: 0;
   hyphens: manual;
