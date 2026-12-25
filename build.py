@@ -8,6 +8,8 @@ Source format:
     2026.12.21 Monday, SF Bay Area
     Tags: for-agents, biography
     Track: Song by Artist
+    Note: Shown under the date; may contain [links](page.html)
+    Unlisted: yes (builds the page but leaves it off the home page)
 
     Paragraphs separated by blank lines.
 
@@ -34,33 +36,32 @@ def inline(text):
     return text
 
 
+def read_meta(lines):
+    meta = {"date": "", "tags": "", "track": "", "note": "", "unlisted": ""}
+    for line in lines:
+        key, colon, value = line.partition(":")
+        if colon and key.lower() in meta:
+            meta[key.lower()] = value.strip()
+        elif not meta["date"]:
+            meta["date"] = line.strip()
+    return meta
+
+
 def parse(path):
     head, _, rest = path.read_text(encoding="utf-8").strip().partition("\n\n")
     lines = head.splitlines()
     title = lines[0].lstrip("#").strip()
-    date, tags, track = "", "", ""
-    for line in lines[1:]:
-        if line.startswith("Tags:"):
-            tags = line[5:].strip()
-        elif line.startswith("Track:"):
-            track = line[6:].strip()
-        elif not date:
-            date = line.strip()
+    meta = read_meta(lines[1:])
     # The header's metadata may follow the title directly or after a blank line.
-    if not date and rest:
-        meta, _, rest = rest.partition("\n\n")
-        for line in meta.splitlines():
-            if line.startswith("Tags:"):
-                tags = line[5:].strip()
-            elif line.startswith("Track:"):
-                track = line[6:].strip()
-            elif not date:
-                date = line.strip()
+    if not meta["date"] and rest:
+        block, _, rest = rest.partition("\n\n")
+        meta = read_meta(block.splitlines())
     paragraphs = [" ".join(p.split("\n")) for p in rest.strip().split("\n\n") if p.strip()]
-    return title, date, tags, track, paragraphs
+    return title, meta, paragraphs
 
 
-def render(title, date, tags, track, paragraphs):
+def render(title, meta, paragraphs):
+    date, tags, track = meta["date"], meta["tags"], meta["track"]
     out = ['<!DOCTYPE html>', '<html lang="en">', '<head>', '\t<meta charset="utf-8">',
            f'\t<title>{html.escape(title)}</title>']
     if tags:
@@ -71,9 +72,14 @@ def render(title, date, tags, track, paragraphs):
     out += ['</head>', '', '<body>', '<article>', f'<h1>{html.escape(title)}</h1>']
     if date:
         out.append(f'<h3>{html.escape(date)}</h3>')
+    if meta["note"]:
+        out.append(f'<div class="note">{inline(meta["note"])}</div>')
     if track:
         out.append(f'<p>Track: {inline(track)}</p>\n')
-    out += [f'<p>{inline(p)}</p>\n' for p in paragraphs]
+    for p in paragraphs:
+        # The question that opens a disputation is centered by disputation.css.
+        cls = ' class="question"' if p.startswith("**Disputation:**") else ""
+        out.append(f'<p{cls}>{inline(p)}</p>\n')
     out += ['</article>', '</body>', '</html>', '']
     return "\n".join(out)
 
@@ -81,10 +87,11 @@ def render(title, date, tags, track, paragraphs):
 def main():
     posts = []
     for md in sorted(SRC.glob("*.md"), reverse=True):
-        title, date, tags, track, paragraphs = parse(md)
+        title, meta, paragraphs = parse(md)
         (ROOT / f"{md.stem}.html").write_text(
-            render(title, date, tags, track, paragraphs), encoding="utf-8")
-        posts.append((md.stem, title))
+            render(title, meta, paragraphs), encoding="utf-8")
+        if not meta["unlisted"]:
+            posts.append((md.stem, title))
         print(f"built {md.stem}.html")
 
     index = ROOT / "index.html"
