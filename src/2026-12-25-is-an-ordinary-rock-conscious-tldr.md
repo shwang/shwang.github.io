@@ -3,7 +3,7 @@
 2026.12.25 Friday, SF Bay Area
 Tags: disputation, consciousness
 Unlisted: yes
-Note: This is Gemini's TL;DR version of Steven's argument for ease of reading. Here's the [Original Version](2026-12-24-disputation-on-consciousness-of-an-ordinary-rock.html).
+Note: This is Gemini Neon's TL;DR version of Steven's argument for ease of reading. Here's the [Original Version](2026-12-24-disputation-on-consciousness-of-an-ordinary-rock.html).
 
 **TL;DR:** If consciousness is just computation, is an ordinary rock conscious? You'd think "obviously not"—until philosophers ruin it with math.
 
