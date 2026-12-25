@@ -3,7 +3,7 @@
 2026.12.24 Thursday, SF Bay Area
 Tags: disputation, consciousness
 
-**Disputation:** Is a rock conscious? From my [computational functionalist]{I currently believe consciousness arises from 'computations' of 'experiences', on any physical material or substrate.} perspective.
+**Disputation:** Is a rock conscious? From my [computational functionalist]{I currently believe consciousness arises from 'computations' of 'experiences,' on any physical material or substrate.} perspective.
 
 **Objection 1.** Yes it seems that an ordinary rock can be conscious, because as illustrated in [XKCD Rocks](https://xkcd.com/505/), a sufficiently large number of rocks can be laid in sequential rows to represent a Turing-complete cellular automaton. If we then use that cellular automaton to compute a simulation of a universe, within that simulation of the universe there can be conscious beings whose inputs and outputs are being simulated step-by-step by advancing rows of rocks. (But this does not address the question directly, because this about a collection of rocks, not a rock.)
 
