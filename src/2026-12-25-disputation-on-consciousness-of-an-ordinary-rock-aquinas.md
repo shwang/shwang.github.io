@@ -3,7 +3,7 @@
 2026.12.25 Friday, SF Bay Area
 Tags: disputation, consciousness
 Unlisted: yes
-Note: This is Gemini's polished version of Steven's disputation for ease of his friends' reading. For Steven's hand-written version including personal nuances, see [the Original](2026-12-24-disputation-on-consciousness-of-an-ordinary-rock.html).
+Note: This is Gemini's polished version of Steven's disputation for ease of his friends' reading. For Steven's original version including personal nuances, see [the Original](2026-12-24-disputation-on-consciousness-of-an-ordinary-rock.html).
 
 **Article 1.** Whether an ordinary rock is conscious, supposing computational functionalism?
 
