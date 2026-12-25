@@ -15,6 +15,7 @@ Source format:
 
     - A paragraph whose lines all start with "- "
     - becomes a bulleted list.
+      - Lines indented by two spaces are nested under the one above.
 
 Posts tagged "disputation" are styled with disputation.css; others stay plain.
 In a disputation, [term]{explanation} gives the term a tooltip,
@@ -37,6 +38,25 @@ def inline(text):
     text = re.sub(r"\*\*(.+?)\*\*", r"<strong>\1</strong>", text)
     text = re.sub(r"\*(.+?)\*", r"<em>\1</em>", text)
     return text
+
+
+def bullets(lines):
+    items = []  # each is [text, nested texts]
+    for line in lines:
+        text = inline(line.strip()[2:])
+        if line.startswith("  ") and items:
+            items[-1][1].append(text)
+        else:
+            items.append([text, []])
+    out = ["<ul>"]
+    for text, nested in items:
+        if nested:
+            out += [f"\t<li>{text}", "\t<ul>"]
+            out += [f"\t\t<li>{t}</li>" for t in nested]
+            out += ["\t</ul>", "\t</li>"]
+        else:
+            out.append(f"\t<li>{text}</li>")
+    return "\n".join(out + ["</ul>"])
 
 
 def read_meta(lines):
@@ -81,9 +101,8 @@ def render(title, meta, paragraphs):
         out.append(f'<p>Track: {inline(track)}</p>\n')
     for p in paragraphs:
         lines = p.strip().split("\n")
-        if all(line.startswith("- ") for line in lines):
-            items = "\n".join(f'\t<li>{inline(line[2:])}</li>' for line in lines)
-            out.append(f'<ul>\n{items}\n</ul>\n')
+        if all(line.startswith(("- ", "  - ")) for line in lines):
+            out.append(bullets(lines) + "\n")
             continue
         p = " ".join(p.split("\n"))
         # The question that opens a disputation is centered by disputation.css.
