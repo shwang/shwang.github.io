@@ -61,7 +61,7 @@ p { position: relative; scroll-margin-top: 1rem; }
 }
 /* Bridges the gap to the term, so the mouse can reach a link in the box. */
 .tip > span::before { content: ""; position: absolute; inset: -.4rem 0 100%; }
-.tip a { color: inherit; }
+.tip a { color: light-dark(#0f4dff, #7b8fff); }
 /* iPhones ignore taps on plain text, which left tooltips stuck open. The
    pointer cursor (and tabindex on the article) makes such taps count. */
 article:focus { outline: none; }
