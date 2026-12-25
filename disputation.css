@@ -28,9 +28,9 @@ li { margin-bottom: .5em; text-align: justify; hyphens: auto; }
   color: light-dark(#5a5a5a, #a0a0a0);
 }
 .note a { color: light-dark(#4c6fb5, #8ba3d4); }
-/* Bold text becomes red small caps, like the rubrics in a manuscript. */
-strong {
-  font-weight: normal;
+/* Words that open a paragraph, such as "Objection 1.": red small caps, like
+   the rubrics in a manuscript. */
+.paragraph-header {
   font-variant: small-caps;
   letter-spacing: .03em;
   color: light-dark(#b3131b, #ff8a80);

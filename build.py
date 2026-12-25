@@ -17,7 +17,8 @@ Source format:
     - becomes a bulleted list.
 
 Posts tagged "disputation" are styled with disputation.css; others stay plain.
-In a disputation, [term]{explanation} gives the term a tooltip,
+In a disputation, a paragraph can open with a [[Paragraph header.]],
+[term]{explanation} gives the term a tooltip,
 and {{(a reply that dismisses a claim)}} is set in gray.
 A paragraph that starts with {#name} can be linked to as page.html#name.
 """
@@ -35,6 +36,7 @@ def inline(text):
     text = re.sub(r"\[([^\]]+)\]\{([^}]+)\}",
                   r'<span class="tip" tabindex="0">\1<span>\2</span></span>', text)
     text = re.sub(r"\{\{(.+?)\}\}", r'<span class="reply">\1</span>', text)
+    text = re.sub(r"\[\[(.+?)\]\]", r'<span class="paragraph-header">\1</span>', text)
     text = re.sub(r"\*\*(.+?)\*\*", r"<strong>\1</strong>", text)
     text = re.sub(r"\*(.+?)\*", r"<em>\1</em>", text)
     return text
@@ -93,7 +95,7 @@ def render(title, meta, paragraphs):
         id_ = f' id="{anchor[1]}"' if anchor else ""
         p = p[anchor.end():] if anchor else p
         # The question that opens a disputation is centered by disputation.css.
-        cls = ' class="question"' if p.startswith("**Disputation:**") else ""
+        cls = ' class="question"' if p.startswith("[[Disputation:]]") else ""
         out.append(f'<p{id_}{cls}>{inline(p)}</p>\n')
     out += ['</article>', '</body>', '</html>', '']
     return "\n".join(out)
