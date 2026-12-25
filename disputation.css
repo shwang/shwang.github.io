@@ -4,6 +4,8 @@
   background: light-dark(#fff, #171717);
   color: light-dark(#1a1a1a, #e6e6e6);
 }
+/* Essays written with an AI are pale blue, so they don't look like the originals. */
+:root:has(.machine-assisted) { background: light-dark(#e9eff6, #141c27); }
 body { margin: 0; }
 article {
   /* Fill the window up to 35.4em of text (about 75 characters a line), with

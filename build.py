@@ -10,6 +10,7 @@ Source format:
     Track: Song by Artist
     Note: Shown under the date; may contain [links](page.html)
     Unlisted: yes (builds the page but leaves it off the home page)
+    Machine-assisted: yes (gives a disputation a pale blue background)
 
     Paragraphs separated by blank lines.
 
@@ -45,7 +46,8 @@ def inline(text):
 
 
 def read_meta(lines):
-    meta = {"date": "", "tags": "", "track": "", "note": "", "unlisted": ""}
+    meta = {"date": "", "tags": "", "track": "", "note": "", "unlisted": "",
+            "machine-assisted": ""}
     for line in lines:
         key, colon, value = line.partition(":")
         if colon and key.lower() in meta:
@@ -79,6 +81,8 @@ def render(title, meta, paragraphs):
                 '\t<link rel="stylesheet" href="disputation.css">']
     # tabindex lets a tap on the page take focus away from an open tooltip.
     article = '<article tabindex="-1">' if "disputation.css" in out[-1] else '<article>'
+    if meta["machine-assisted"]:
+        article = article.replace("<article", '<article class="machine-assisted"')
     out += ['</head>', '', '<body>', article, f'<h1>{html.escape(title)}</h1>']
     if date:
         out.append(f'<h3>{html.escape(date)}</h3>')
