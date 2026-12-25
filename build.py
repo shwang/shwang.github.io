@@ -19,6 +19,7 @@ Source format:
 Posts tagged "disputation" are styled with disputation.css; others stay plain.
 In a disputation, [term]{explanation} gives the term a tooltip,
 and {{(a reply that dismisses a claim)}} is set in gray.
+A paragraph that starts with {#name} can be linked to as page.html#name.
 """
 import html
 import re
@@ -88,9 +89,12 @@ def render(title, meta, paragraphs):
             out.append(f'<ul>\n{items}\n</ul>\n')
             continue
         p = " ".join(p.split("\n"))
+        anchor = re.match(r"\{#([\w-]+)\}\s*", p)
+        id_ = f' id="{anchor[1]}"' if anchor else ""
+        p = p[anchor.end():] if anchor else p
         # The question that opens a disputation is centered by disputation.css.
         cls = ' class="question"' if p.startswith("**Disputation:**") else ""
-        out.append(f'<p{cls}>{inline(p)}</p>\n')
+        out.append(f'<p{id_}{cls}>{inline(p)}</p>\n')
     out += ['</article>', '</body>', '</html>', '']
     return "\n".join(out)
 

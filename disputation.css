@@ -38,10 +38,10 @@ strong {
 /* Replies that dismiss a claim. */
 .reply { color: light-dark(#5a5a5a, #a0a0a0); }
 /* Tooltips: shown on hover, tap or keyboard focus, just below the term's line. */
-p { position: relative; }
+p { position: relative; scroll-margin-top: 1rem; }
 .tip { text-decoration: underline dotted; text-underline-offset: .2em; cursor: help; }
 .tip > span { display: none; }
-.tip:hover > span, .tip:focus > span {
+.tip:hover > span, .tip:focus-within > span {
   display: block;
   position: absolute;
   z-index: 1;
@@ -59,6 +59,9 @@ p { position: relative; }
   hyphens: manual;
   text-wrap: wrap; /* fill each line, unlike the balanced opening line */
 }
+/* Bridges the gap to the term, so the mouse can reach a link in the box. */
+.tip > span::before { content: ""; position: absolute; inset: -.4rem 0 100%; }
+.tip a { color: inherit; }
 /* iPhones ignore taps on plain text, which left tooltips stuck open. The
    pointer cursor (and tabindex on the article) makes such taps count. */
 article:focus { outline: none; }
