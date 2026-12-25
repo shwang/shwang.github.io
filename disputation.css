@@ -33,7 +33,7 @@ p { position: relative; }
   z-index: 1;
   left: 0;
   right: 0;
-  max-width: 28rem;
+  max-width: 32rem;
   margin: 0 auto;
   padding: .75rem 1rem;
   border: 1px solid light-dark(#b3131b, #ff8a80);
@@ -41,5 +41,6 @@ p { position: relative; }
   font-size: 1rem;
   text-align: left;
   text-indent: 0;
-  text-wrap: balance;
+  hyphens: manual;
+  text-wrap: wrap; /* fill each line, unlike the balanced opening line */
 }

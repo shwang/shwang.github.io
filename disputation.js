@@ -1,19 +1,16 @@
-// Fit each tooltip to its text and center it under its term, within the
-// paragraph. Without this script, tooltips still open at a fixed width.
+// Center each tooltip under its term, within the paragraph. Without this
+// script, tooltips still open, centered under the paragraph's text column.
 for (const tip of document.querySelectorAll(".tip")) {
   const box = tip.querySelector("span");
-  const fit = () => {
+  const place = () => {
     box.removeAttribute("style");
-    const text = document.createRange();
-    text.selectNodeContents(box);
-    box.style.width = Math.ceil(text.getBoundingClientRect().width) + 1 + "px";
+    const width = box.offsetWidth;
     const para = tip.closest("p").getBoundingClientRect();
     const term = [...tip.getClientRects()].pop();
-    const left = term.left + term.width / 2 - box.offsetWidth / 2 - para.left;
-    const max = para.width - box.offsetWidth;
+    const left = term.left + term.width / 2 - width / 2 - para.left;
     box.style.margin = "0";
-    box.style.left = Math.max(0, Math.min(left, max)) + "px";
+    box.style.left = Math.max(0, Math.min(left, para.width - width)) + "px";
   };
-  tip.addEventListener("pointerenter", fit);
-  tip.addEventListener("focus", fit);
+  tip.addEventListener("pointerenter", place);
+  tip.addEventListener("focus", place);
 }
