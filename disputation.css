@@ -23,3 +23,22 @@ strong {
   letter-spacing: .03em;
   color: light-dark(#b3131b, #ff8a80);
 }
+/* Tooltips: shown on hover, tap or keyboard focus, just below the term's line. */
+p { position: relative; }
+.tip { text-decoration: underline dotted; text-underline-offset: .2em; cursor: help; }
+.tip > span { display: none; }
+.tip:hover > span, .tip:focus > span {
+  display: block;
+  position: absolute;
+  z-index: 1;
+  left: 0;
+  right: 0;
+  max-width: 28rem;
+  margin: 0 auto;
+  padding: .75rem 1rem;
+  border: 1px solid light-dark(#b3131b, #ff8a80);
+  background: light-dark(#fff, #262626);
+  font-size: 1rem;
+  text-align: left;
+  text-indent: 0;
+}
