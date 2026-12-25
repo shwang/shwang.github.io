@@ -5,7 +5,7 @@
   color: light-dark(#1a1a1a, #e6e6e6);
 }
 article {
-  max-width: 34rem;
+  max-width: clamp(34rem, 55vw, 48rem); /* wider on laptop-sized windows */
   margin: 0 auto;
   padding: 3rem 1.25rem;
   font: 1.1875rem/1.5 "Palatino Linotype", Palatino, "Book Antiqua", serif;
