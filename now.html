@@ -101,6 +101,11 @@
 			68% { opacity: .65; transform: scale(1.01); }
 			85% { opacity: .71; transform: scale(1.02); }
 		}
+		/* Wide screens show far more of the glow, so it moves at half speed. */
+		@media (min-width: 700px) and (min-aspect-ratio: 5/4) {
+			.candlelit::before { animation-duration: 10.6s; }
+			.candlelit::after { animation-duration: 15.8s; }
+		}
 		@media (prefers-reduced-motion: reduce) {
 			.candlelit::before,
 			.candlelit::after { animation: none; opacity: .6; }
