@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title>Now</title>
+	<style>
+		/* On both, so body itself clips the glow; otherwise phones zoom out to fit it. */
+		html, body { overflow: hidden; }
+		body {
+			margin: 0;
+			box-sizing: border-box;
+			padding: 1.75rem 0 .75rem;
+			height: 100vh;
+			height: 100dvh;
+			display: grid;
+			place-items: center;
+			align-content: center;
+			gap: .5rem;
+			background: #1b2530;
+		}
+		.home {
+			position: absolute;
+			z-index: 1;
+			top: 0;
+			left: 50%;
+			transform: translateX(-50%);
+			padding: .375rem 1rem;
+			font: .8rem/1rem Georgia, serif;
+			letter-spacing: .12em;
+			color: #e3d3b8;
+			text-decoration: none;
+		}
+		.home:hover, .home:focus-visible { text-decoration: underline; }
+		.candlelit {
+			position: relative;
+			isolation: isolate;
+		}
+		img {
+			display: block;
+			max-width: calc(100vw - 2rem);
+			max-height: calc(100vh - 5.5rem);
+			max-height: calc(100dvh - 5.5rem);
+		}
+		.update {
+			position: relative;
+			z-index: 1;
+			/* Scales with narrow screens so the update stays on one line. */
+			font: min(.75rem, 2.65vw)/1.6 Georgia, serif;
+			-webkit-text-size-adjust: 100%;
+			text-size-adjust: 100%;
+			white-space: nowrap;
+			text-align: center;
+			color: rgba(227, 211, 184, .65);
+		}
+		.update p { margin: 0; }
+		/* Wide screens: the update sits in the right margin, like a museum label. */
+		@media (min-width: 700px) and (min-aspect-ratio: 5/4) {
+			body {
+				grid-template-columns: 1fr auto 1fr;
+				gap: 0;
+			}
+			.candlelit { grid-column: 2; }
+			img {
+				max-height: calc(100vh - 2.5rem);
+				max-height: calc(100dvh - 2.5rem);
+			}
+			.update {
+				grid-column: 3;
+				place-self: end start;
+				max-width: 15rem;
+				padding: 0 1rem;
+				white-space: normal;
+				text-align: left;
+			}
+		}
+		/* Two glows behind the picture, centered on its candle. Their cycles
+		   differ in length, so the combined flicker doesn't visibly repeat. */
+		.candlelit::before,
+		.candlelit::after {
+			content: "";
+			position: absolute;
+			z-index: -1;
+			left: 75.5%;
+			top: 61%;
+			width: 180vmax;
+			height: 180vmax;
+			margin: -90vmax 0 0 -90vmax;
+			pointer-events: none;
+			background: radial-gradient(closest-side, rgba(255, 170, 80, .30), rgba(255, 150, 70, .10) 45%, transparent);
+		}
+		.candlelit::before { animation: flicker 5.3s ease-in-out infinite; }
+		.candlelit::after { animation: flicker 7.9s ease-in-out -3s infinite reverse; }
+		@keyframes flicker {
+			0%, 100% { opacity: .6; transform: scale(1); }
+			13% { opacity: .68; transform: scale(1.02); }
+			21% { opacity: .57; transform: scale(.99); }
+			38% { opacity: .74; transform: scale(1.03); }
+			52% { opacity: .6; transform: scale(1); }
+			60% { opacity: .5; transform: scale(.97); }
+			68% { opacity: .65; transform: scale(1.01); }
+			85% { opacity: .71; transform: scale(1.02); }
+		}
+		@media (prefers-reduced-motion: reduce) {
+			.candlelit::before,
+			.candlelit::after { animation: none; opacity: .6; }
+		}
+	</style>
+</head>
+
+<body>
+<a class="home" href="index.html">HOME</a>
+<div class="candlelit">
+<img src="now.jpg" alt="Illustration of a young man in uniform studying by candlelight in a classroom at night, his huge shadow falling across a map of Europe on the wall">
+</div>
+<div class="update">
+<p class="date"><time datetime="2026-12-26">2026.12.26</time> SF Bay Area</p>
+<p>Year 2 of full-time physical therapy: working on Initial Alexander Technique.</p>
+</div>
+</body>
+</html>
