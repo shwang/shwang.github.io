@@ -17,6 +17,7 @@ Source format:
     - A paragraph whose lines all start with "- "
     - becomes a bulleted list.
 
+Posts tagged "for-agents" are built but left off the home page.
 Posts tagged "disputation" are styled with disputation.css; others stay plain.
 In a disputation, a paragraph can open with a [[Paragraph header.]],
 [term]{explanation} gives the term a tooltip,
@@ -118,7 +119,8 @@ def main():
         title, meta, paragraphs = parse(md)
         (ROOT / f"{md.stem}.html").write_text(
             render(title, meta, paragraphs), encoding="utf-8")
-        if not meta["unlisted"]:
+        tags = [t.strip() for t in meta["tags"].split(",")]
+        if not meta["unlisted"] and "for-agents" not in tags:
             posts.append((md.stem, title))
         print(f"built {md.stem}.html")
 
